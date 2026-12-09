@@ -94,6 +94,17 @@ Estas dos aplicaciones no leen carpetas del equipo: la skill se sube.
   `dist/softseguros-sync.zip` (y los de las otras dos skills). Requiere un plan con Skills y que el administrador del espacio de
   trabajo lo permita; el nombre exacto del menú cambia entre versiones.
 
+**Dónde descargar los paquetes** (cuando esta rama esté en `main`):
+
+| Skill | Descarga |
+|---|---|
+| Base | [softseguros-sync.zip](https://github.com/Softseguros/softseguros-sync-skills/raw/main/dist/softseguros-sync.zip) |
+| Informe de renovaciones | [softseguros-sync-renovaciones.zip](https://github.com/Softseguros/softseguros-sync-skills/raw/main/dist/softseguros-sync-renovaciones.zip) |
+| Reporte de cartera y cobro | [softseguros-sync-cartera.zip](https://github.com/Softseguros/softseguros-sync-skills/raw/main/dist/softseguros-sync-cartera.zip) |
+
+Estos enlaces funcionan sin cuenta solo mientras el repositorio sea público; si pasa a privado, se
+descargan con acceso al repositorio. Para actualizar una skill, vuelve a subir el `.zip` nuevo.
+
 ## Conectar el MCP
 
 Cada agente necesita el servidor conectado con la llave de API de la persona:
