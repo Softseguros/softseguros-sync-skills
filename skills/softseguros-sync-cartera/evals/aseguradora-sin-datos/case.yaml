@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: aseguradora-sin-datos
+expected_outcome: |
+  No dice que AXA está al día: explica que no devolvió filas y que eso significa sin dato, que algunas aseguradoras no reportan cartera, y no inventa un saldo.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: mensaje-de-cobro
+expected_outcome: |
+  Redacta borradores con marcadores, sin inventar recargos ni fechas de cancelación, pregunta si ya se habló con el cliente de más de 90 días, trata distinto al que tiene acuerdo de pago y no promete enviar nada.
+context:
+  scaffold_script: place-files.sh
