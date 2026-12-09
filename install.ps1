@@ -1,4 +1,4 @@
-# Instala la skill «softseguros-sync» en Windows (PowerShell 5.1 o posterior).
+# Instala las skills de Softseguros Sync en Windows (PowerShell 5.1 o posterior).
 #
 #   .\install.ps1                     instala en los agentes detectados
 #   .\install.ps1 -Agent claude       solo en Claude Code
@@ -7,8 +7,10 @@
 #   .\install.ps1 -Uninstall          la quita
 #   .\install.ps1 -DryRun             muestra qué haría
 #
-# Agentes: claude, codex, opencode, hermes. Para ChatGPT y claude.ai se sube
-# dist\softseguros-sync.zip (ver README.md).
+# Instala tres skills: softseguros-sync (base), softseguros-sync-renovaciones y
+# softseguros-sync-cartera.
+# Agentes: claude, codex, opencode, hermes. Para ChatGPT y claude.ai se suben
+# los .zip de dist\ (ver README.md).
 
 [CmdletBinding()]
 param(
@@ -20,7 +22,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$SkillName = 'softseguros-sync'
+$SkillNames = @('softseguros-sync', 'softseguros-sync-renovaciones', 'softseguros-sync-cartera')
 $Known = @('claude', 'codex', 'opencode', 'hermes')
 $UserHome = $env:USERPROFILE
 if (-not $UserHome) { $UserHome = $HOME }
@@ -58,14 +60,16 @@ function Test-Detected([string]$Name) {
     (Test-Path (Get-AgentHome $Name)) -or [bool](Get-Command $Name -ErrorAction SilentlyContinue)
 }
 
-function Test-OurSkill([string]$Path) {
+function Test-OurSkill([string]$Path, [string]$SkillName) {
     $file = Join-Path $Path 'SKILL.md'
     (Test-Path $file) -and [bool](Select-String -Path $file -Pattern "^name: $SkillName$" -Quiet)
 }
 
-$Source = Join-Path $PSScriptRoot "skills\$SkillName"
-if (-not $Uninstall -and -not (Test-Path (Join-Path $Source 'SKILL.md'))) {
-    throw "No encuentro skills\$SkillName junto a este script. Descarga el proyecto completo."
+foreach ($SkillName in $SkillNames) {
+    $Source = Join-Path $PSScriptRoot "skills\$SkillName"
+    if (-not $Uninstall -and -not (Test-Path (Join-Path $Source 'SKILL.md'))) {
+        throw "No encuentro skills\$SkillName junto a este script. Descarga el proyecto completo."
+    }
 }
 
 $Selected = New-Object System.Collections.Generic.List[string]
@@ -77,7 +81,7 @@ foreach ($item in ($Agent -join ',').Split(',') | ForEach-Object { $_.Trim().ToL
         'hermes-agent' { $Selected.Add('hermes') }
         { $Known -contains $_ } { $Selected.Add($item) }
         { @('chatgpt', 'claude-web', 'claude-ai', 'claude-desktop') -contains $_ } {
-            Write-Host "  · $item no lee carpetas del equipo: sube dist\$SkillName.zip (ver README.md)."
+            Write-Host "  · $item no lee carpetas del equipo: sube los .zip de dist\ (ver README.md)."
         }
         default { throw "Agente desconocido: $item (claude, codex, opencode, hermes, all, auto)" }
     }
@@ -103,11 +107,13 @@ if (-not $Targets) {
 
 $verb = 'Instalando'
 if ($Uninstall) { $verb = 'Quitando' }
-Write-Host "$verb «$SkillName»:"
 $failed = $false
+foreach ($SkillName in $SkillNames) {
+Write-Host "$verb «$SkillName»:"
+$Source = Join-Path $PSScriptRoot "skills\$SkillName"
 foreach ($target in $Targets) {
     $dest = Join-Path $target.Root $SkillName
-    if ((Test-Path $dest) -and -not (Test-OurSkill $dest)) {
+    if ((Test-Path $dest) -and -not (Test-OurSkill $dest $SkillName)) {
         Write-Warning "$dest existe y no es esta skill: no la toco ($($target.Label))"
         $failed = $true
         continue
@@ -127,10 +133,11 @@ foreach ($target in $Targets) {
         ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination $dest -Recurse -Force }
     Write-Host "  ✓ $($target.Label) → $dest"
 }
+}
 
 if (-not $Uninstall -and -not $DryRun -and -not $failed) {
     Write-Host ''
-    Write-Host 'Listo. Reinicia el agente para que cargue la skill.'
+    Write-Host 'Listo. Reinicia el agente para que cargue las skills.'
     Write-Host 'Si aún no tienes conectado el MCP del Sincronizador, sigue docs\conectar-mcp.md.'
 }
 if ($failed) { exit 1 }
