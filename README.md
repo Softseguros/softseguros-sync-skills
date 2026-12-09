@@ -196,3 +196,7 @@ conexión con el MCP.
 - Los ejemplos de conexión del MCP para Codex, Hermes y ChatGPT no se han probado.
 
 Si algo no coincide con tu agente, abre un issue.
+
+## Licencia
+
+[MIT](LICENSE). © 2026 Softseguros.
