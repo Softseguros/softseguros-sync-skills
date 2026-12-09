@@ -18,6 +18,8 @@ jobs:
           python-version: "3.12"
       - name: Validar estructura de las skills
         run: python3 scripts/validate.py
+      - name: Pruebas
+        run: python3 -m unittest discover -s tests -t . -v
       - name: Regenerar paquetes
         run: python3 scripts/build.py
       - name: Comprobar que dist/ está al día

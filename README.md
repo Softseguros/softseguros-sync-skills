@@ -197,6 +197,24 @@ conexión con el MCP.
 
 Si algo no coincide con tu agente, abre un issue.
 
+## Pruebas automáticas
+
+Sin dependencias: solo Python 3 y bash.
+
+```bash
+python3 -m unittest discover -s tests -t . -v
+```
+
+Comprueban, sin conexión al servidor, que:
+
+- el validador detecta cada tipo de error (frontmatter, enlaces, tools y parámetros, evals);
+- `dist/` coincide con las skills y el empaquetado es reproducible y no incluye `evals/`;
+- `install.sh` instala, quita y respeta lo que no es suyo en un HOME falso, y `install.ps1` instala las mismas skills;
+- los casos de `evals/` están completos y el catálogo de los de proceso no supera el límite que rompió la evidencia del juez;
+- las skills de proceso son de solo lectura, no llevan llaves ni datos reales, y sus reglas (tramos de mora, plazo de gracia, tasa de renovación) son coherentes.
+
+No sustituyen la guía de pruebas con el MCP conectado: esas validan el comportamiento del agente.
+
 ## Licencia
 
 [MIT](LICENSE). © 2026 Softseguros.
