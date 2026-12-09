@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Instala la skill «softseguros-sync» en los agentes que haya en este equipo.
+# Instala las skills de Softseguros (softseguros-sync y las de proceso) en los agentes que haya en este equipo.
 #
 #   ./install.sh                      instala en los agentes detectados
 #   ./install.sh --agent claude       solo en Claude Code
@@ -9,7 +9,7 @@
 #   ./install.sh --dry-run            muestra qué haría, sin tocar nada
 #
 # Agentes: claude (Claude Code), codex (Codex CLI de OpenAI), opencode, hermes (Hermes Agent).
-# Para ChatGPT y para claude.ai / Claude Desktop no hay carpeta: se sube dist/softseguros-sync.zip
+# Para ChatGPT y para claude.ai / Claude Desktop no hay carpeta: se suben los .zip de dist/
 # (ver README.md). `--agent chatgpt` o `--agent claude-web` muestran dónde está ese archivo.
 #
 # Sin el proyecto descargado (curl … | bash) baja la skill de GitHub. SOFTSEGUROS_SKILLS_REPO
@@ -17,6 +17,8 @@
 
 set -euo pipefail
 
+# La primera es la skill base; las demás son informes de proceso que la complementan.
+SKILL_NAMES="softseguros-sync softseguros-sync-renovaciones softseguros-sync-cartera"
 SKILL_NAME="softseguros-sync"
 REPO_DEFAULT="Softseguros/softseguros-sync-skills"
 REF_DEFAULT="main"
@@ -141,13 +143,15 @@ resolve_source() {
   local repo="${SOFTSEGUROS_SKILLS_REPO:-$REPO_DEFAULT}"
   local ref="${SOFTSEGUROS_SKILLS_REF:-$REF_DEFAULT}"
   [ -n "$repo" ] || die "no encuentro skills/$SKILL_NAME junto a este script. Descarga el proyecto completo, o indica el repositorio: SOFTSEGUROS_SKILLS_REPO=owner/repo"
-  command -v curl >/dev/null 2>&1 || die "hace falta curl para descargar la skill"
-  command -v tar  >/dev/null 2>&1 || die "hace falta tar para descomprimir la skill"
-  tmp_dir="$(mktemp -d)"
-  say "Descargando $repo ($ref)…"
-  curl -fsSL "https://codeload.github.com/$repo/tar.gz/refs/heads/$ref" -o "$tmp_dir/skills.tar.gz" \
-    || die "no pude descargar $repo. Si el repositorio es privado, clónalo y ejecuta ./install.sh desde ahí."
-  tar -xzf "$tmp_dir/skills.tar.gz" -C "$tmp_dir"
+  if [ -z "$tmp_dir" ]; then
+    command -v curl >/dev/null 2>&1 || die "hace falta curl para descargar la skill"
+    command -v tar  >/dev/null 2>&1 || die "hace falta tar para descomprimir la skill"
+    tmp_dir="$(mktemp -d)"
+    say "Descargando $repo ($ref)…"
+    curl -fsSL "https://codeload.github.com/$repo/tar.gz/refs/heads/$ref" -o "$tmp_dir/skills.tar.gz" \
+      || die "no pude descargar $repo. Si el repositorio es privado, clónalo y ejecuta ./install.sh desde ahí."
+    tar -xzf "$tmp_dir/skills.tar.gz" -C "$tmp_dir"
+  fi
   source_dir="$(find "$tmp_dir" -type f -path "*/skills/$SKILL_NAME/SKILL.md" -print | head -n 1)"
   [ -n "$source_dir" ] || die "el repositorio no trae skills/$SKILL_NAME/SKILL.md"
   source_dir="$(dirname "$source_dir")"
@@ -197,10 +201,15 @@ uninstall_from() {
 }
 
 show_upload_help() {
-  local zip=""
-  [ -n "$script_dir" ] && [ -f "$script_dir/dist/$SKILL_NAME.zip" ] && zip="$script_dir/dist/$SKILL_NAME.zip"
-  say "  · $1 no lee carpetas del equipo: la skill se sube como archivo."
-  if [ -n "$zip" ]; then say "    Archivo: $zip"; else say "    Archivo: dist/$SKILL_NAME.zip del proyecto"; fi
+  local name
+  say "  · $1 no lee carpetas del equipo: cada skill se sube como archivo."
+  for name in $SKILL_NAMES; do
+    if [ -n "$script_dir" ] && [ -f "$script_dir/dist/$name.zip" ]; then
+      say "    Archivo: $script_dir/dist/$name.zip"
+    else
+      say "    Archivo: dist/$name.zip del proyecto"
+    fi
+  done
   say "    Pasos en README.md, sección «ChatGPT y claude.ai»."
 }
 
@@ -234,16 +243,18 @@ selected="$(printf '%s\n' $selected | awk 'NF && !seen[$0]++' | tr '\n' ' ')"
 if [ -z "${selected// /}" ] && [ -z "$custom_dir" ] && [ -z "$upload_only" ]; then
   say "No detecté Claude Code, Codex, opencode ni Hermes en este equipo."
   say "Elige uno con --agent (claude, codex, opencode, hermes, all) o una carpeta con --dir."
-  say "Para ChatGPT o claude.ai sube dist/$SKILL_NAME.zip (ver README.md)."
+  say "Para ChatGPT o claude.ai sube los .zip de dist/ (ver README.md)."
   exit 1
 fi
+
+failed=0
+done_any=0
+
+for SKILL_NAME in $SKILL_NAMES; do
 
 [ "$action" = "install" ] && [ -n "${selected// /}$custom_dir" ] && resolve_source
 
 if [ "$action" = "install" ]; then say "Instalando «$SKILL_NAME»:"; else say "Quitando «$SKILL_NAME»:"; fi
-
-failed=0
-done_any=0
 for agent in $selected; do
   root="$(skills_root "$agent")"
   label="$(agent_label "$agent")"
@@ -268,14 +279,16 @@ if [ -n "$custom_dir" ]; then
   done_any=1
 fi
 
+done
+
 for target in $upload_only; do show_upload_help "$target"; done
 
 if [ "$action" = "install" ] && [ "$done_any" -eq 1 ] && [ "$dry_run" -eq 0 ] && [ "$failed" -eq 0 ]; then
   cat <<'EOF'
 
 Listo. Dos cosas más:
-  1. Reinicia el agente (o abre una sesión nueva) para que cargue la skill.
-  2. La skill guía el uso del MCP del Sincronizador; si aún no lo tienes conectado, sigue
+  1. Reinicia el agente (o abre una sesión nueva) para que cargue las skills.
+  2. Las skills guían el uso del MCP del Sincronizador; si aún no lo tienes conectado, sigue
      docs/conectar-mcp.md (URL: https://sync-api.softseguros.com/mcp).
 EOF
 fi
