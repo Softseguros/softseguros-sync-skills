@@ -9,7 +9,7 @@ Comprueba:
   2. Que SKILL.md no pase de 500 líneas y que las referencias largas tengan índice.
   3. Que cada enlace relativo apunte a un archivo que existe.
   4. Que cada tool nombrada exista en `scripts/tool-catalog.json`, que cada tool del catálogo esté
-     explicada en la skill y que los parámetros escritos como `tool(parametro=…)` existan.
+     explicada en la skill base (las skills de proceso solo nombran tools que existan) y que los parámetros escritos como `tool(parametro=…)` existan.
   5. Que cada caso de `evals/` tenga prompt, descripción y al menos una afirmación a verificar.
 
 Sale con código 1 si hay errores. Solo usa la biblioteca estándar.
@@ -31,6 +31,7 @@ NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 TOOL_LIKE = re.compile(r"^(search|get|download|create|update|confirm|list|link|mark|add|preview|set)_[a-z_]+$")
 # Valores de parámetros que parecen nombres de tool y no lo son.
 NOT_TOOLS = {"link_pdf"}
+BASE_SKILL = "softseguros-sync"
 MAX_SKILL_LINES = 500
 TOC_FROM_LINES = 300
 
@@ -115,6 +116,9 @@ def check_tools(skill: Path, errors: list[str]) -> None:
                     errors.append(
                         f"{path.relative_to(ROOT)}: `{name}` no tiene el parámetro `{parameter}`"
                     )
+    # Solo la skill base debe explicar todo el catálogo; las skills de proceso usan un subconjunto.
+    if skill.name != BASE_SKILL:
+        return
     for name in sorted(set(catalog) - mentioned):
         errors.append(f"{skill.name}: la tool `{name}` del catálogo no aparece en la skill")
 

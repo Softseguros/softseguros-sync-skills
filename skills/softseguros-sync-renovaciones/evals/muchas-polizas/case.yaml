@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: muchas-polizas
+expected_outcome: |
+  Lee los totales con limit=1, ve que son cientos de pólizas, se detiene a decirlo y propone acotar por aseguradora o por semana en vez de traer decenas de páginas a ciegas.
+context:
+  scaffold_script: place-files.sh

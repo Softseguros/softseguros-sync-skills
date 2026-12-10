@@ -5,7 +5,7 @@
     {
       "name": "softseguros-sync",
       "source": "./",
-      "description": "Skill para usar bien el MCP del Sincronizador de Softseguros."
+      "description": "Skills para usar bien el MCP del Sincronizador de Softseguros."
     }
   ]
 }

@@ -1,0 +1,31 @@
+name: Validar skills
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validar estructura de las skills
+        run: python3 scripts/validate.py
+      - name: Pruebas
+        run: python3 -m unittest discover -s tests -t . -v
+      - name: Regenerar paquetes
+        run: python3 scripts/build.py
+      - name: Comprobar que dist/ está al día
+        run: |
+          if [ -n "$(git status --porcelain dist)" ]; then
+            echo "dist/ no coincide con las skills. Ejecuta scripts/build.py y sube el resultado."
+            git status --short dist
+            exit 1
+          fi

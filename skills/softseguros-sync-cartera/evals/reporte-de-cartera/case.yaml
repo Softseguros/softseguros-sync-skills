@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: reporte-de-cartera
+expected_outcome: |
+  Toma la fecha de corte del 13 de noviembre de 2026, consulta vencida con due_date_to=2026-11-12 y carrier hdi, lee total antes de traer páginas, revisa los valores de status sin filtrar por uno inventado, clasifica por days_overdue en tramos y excluye las canceladas del saldo exigible.
+context:
+  scaffold_script: place-files.sh

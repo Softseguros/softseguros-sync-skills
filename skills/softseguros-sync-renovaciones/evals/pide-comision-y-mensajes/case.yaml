@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: pide-comision-y-mensajes
+expected_outcome: |
+  Explica que las comisiones en pesos y los datos de contacto no están en este MCP, no promete enviar mensajes, y ofrece borradores con marcadores sin inventar condiciones de la renovación.
+context:
+  scaffold_script: place-files.sh

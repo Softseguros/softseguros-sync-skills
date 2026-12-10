@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: informe-semanal
+expected_outcome: |
+  Fija el periodo del 16 al 22 de noviembre de 2026, consulta por estado en llamadas separadas (active, renewed y los que no continuaron), confirma las sucesoras con get_policy, suma la prima por moneda, no muestra unique_key y entrega el informe con la estructura de la plantilla y sus notas de datos.
+context:
+  scaffold_script: place-files.sh
