@@ -73,6 +73,9 @@ la comisión.
 **Alguien lo cambió:** `list_commission_audit` con `entity_type` (`commission_line`,
 `policy_sellers`, `agreement`, `rule`, `default_rule`, `statement`, `settlement`,
 `commission_settings`) y `entity_id` si lo tienes. El actor llega como identificador de usuario.
+Las filas de liquidaciones (`settlement`, `settlement_adjustment`, `settlement_settings`,
+`seller_reassignment`) solo las ve quien puede liquidar: a un rol Consulta no le salen, y pedirlas
+por `entity_type` se rechaza. Dilo así, sin concluir que nadie cambió nada.
 
 ## 5. Entregar
 
