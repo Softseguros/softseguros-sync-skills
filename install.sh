@@ -18,7 +18,7 @@
 set -euo pipefail
 
 # La primera es la skill base; las demás son informes de proceso que la complementan.
-SKILL_NAMES="softseguros-sync softseguros-sync-renovaciones softseguros-sync-cartera"
+SKILL_NAMES="softseguros-sync softseguros-sync-renovaciones softseguros-sync-cartera softseguros-sync-comisiones"
 SKILL_NAME="softseguros-sync"
 REPO_DEFAULT="Softseguros/softseguros-sync-skills"
 REF_DEFAULT="main"

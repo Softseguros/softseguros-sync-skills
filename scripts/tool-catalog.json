@@ -1023,6 +1023,336 @@
         }
       ],
       "description": "[Insurance Sync] List policy drafts, newest first (limit default 20, max 50).\n\nopen_only (default true): drafts still extracting, waiting for review, waiting for their\npolicy (an endorsement whose policy is not stored yet) or being created.\nstatus: comma-separated statuses instead (extracting, ready_for_review, needs_review,\nwaiting_policy, ingesting, created, failed, discarded, duplicate_linked, applied_to_policy)."
+    },
+    {
+      "name": "list_statements",
+      "kind": "read",
+      "restricted": true,
+      "scopes": [
+        "commissions.view"
+      ],
+      "parameters": [
+        {
+          "name": "q",
+          "type": "Optional[str]",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "status",
+          "type": "Optional[str]",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "carrier",
+          "type": "Optional[str]",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "month",
+          "type": "Optional[str]",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "include_expected",
+          "type": "bool",
+          "required": false,
+          "default": "False"
+        },
+        {
+          "name": "expected_months",
+          "type": "int",
+          "required": false,
+          "default": "2"
+        },
+        {
+          "name": "page",
+          "type": "int",
+          "required": false,
+          "default": "1"
+        },
+        {
+          "name": "page_size",
+          "type": "int",
+          "required": false,
+          "default": "20"
+        }
+      ],
+      "description": "[Insurance Sync] Extractos de comisiones de la agencia (los que cargó de cada aseguradora).\n\n        status: lista separada por comas. month: YYYY-MM (mes de corte). carrier: slug de la aseguradora.\n        include_expected añade cuándo llegan los extractos esperados y cuáles faltan, desde month (o el mes\n        actual) durante expected_months (1 a 6); los demás filtros no se le aplican.\n        "
+    },
+    {
+      "name": "get_statement",
+      "kind": "read",
+      "restricted": true,
+      "scopes": [
+        "commissions.view"
+      ],
+      "parameters": [
+        {
+          "name": "statement_id",
+          "type": "str",
+          "required": true
+        },
+        {
+          "name": "include_rows",
+          "type": "bool",
+          "required": false,
+          "default": "False"
+        },
+        {
+          "name": "row_status",
+          "type": "Optional[str]",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "page",
+          "type": "int",
+          "required": false,
+          "default": "1"
+        },
+        {
+          "name": "page_size",
+          "type": "int",
+          "required": false,
+          "default": "20"
+        }
+      ],
+      "description": "[Insurance Sync] Un extracto: identificación, comprobaciones, totales y estado de procesamiento.\n\n        statement_id sale de list_statements. include_rows añade una página de sus filas cargadas; row_status\n        las filtra (pending, to_reconcile, ready, held o discarded).\n        "
+    },
+    {
+      "name": "search_commissions",
+      "kind": "read",
+      "restricted": true,
+      "scopes": [
+        "commissions.view"
+      ],
+      "parameters": [
+        {
+          "name": "status",
+          "type": "Optional[str]",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "month",
+          "type": "Optional[str]",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "carrier",
+          "type": "Optional[str]",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "statement_id",
+          "type": "Optional[str]",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "seller_id",
+          "type": "Optional[str]",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "reason",
+          "type": "Optional[str]",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "state",
+          "type": "Optional[str]",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "flag",
+          "type": "Optional[str]",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "q",
+          "type": "Optional[str]",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "page",
+          "type": "int",
+          "required": false,
+          "default": "1"
+        },
+        {
+          "name": "page_size",
+          "type": "int",
+          "required": false,
+          "default": "20"
+        }
+      ],
+      "description": "[Insurance Sync] Comisiones cargadas: totales por moneda y cuántas hay en cada pestaña de Listas.\n\n        Con status (pending, to_reconcile, ready, held, discarded o liquidated) añade una página de esa\n        pestaña. month: YYYY-MM. carrier: slug. seller_id sale de get_commission_setup(section='sellers').\n        "
+    },
+    {
+      "name": "get_commission_line",
+      "kind": "read",
+      "restricted": true,
+      "scopes": [
+        "commissions.view"
+      ],
+      "parameters": [
+        {
+          "name": "line_id",
+          "type": "str",
+          "required": true
+        }
+      ],
+      "description": "[Insurance Sync] Una comisión: póliza encontrada, convenio, cálculo, vendedores e historial."
+    },
+    {
+      "name": "get_settlements",
+      "kind": "read",
+      "restricted": true,
+      "scopes": [
+        "commissions.view"
+      ],
+      "parameters": [
+        {
+          "name": "settlement_id",
+          "type": "Optional[str]",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "status",
+          "type": "Optional[str]",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "year",
+          "type": "Optional[int]",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "page",
+          "type": "int",
+          "required": false,
+          "default": "1"
+        },
+        {
+          "name": "page_size",
+          "type": "int",
+          "required": false,
+          "default": "20"
+        }
+      ],
+      "description": "[Insurance Sync] Liquidaciones a vendedores.\n\n        Sin settlement_id: la liquidación abierta y las anteriores (status: closed, paid o voided; year).\n        Con settlement_id: su detalle y, si está en borrador, qué bloquea o advierte el cierre.\n        "
+    },
+    {
+      "name": "get_commission_setup",
+      "kind": "read",
+      "restricted": true,
+      "scopes": [
+        "commissions.view"
+      ],
+      "parameters": [
+        {
+          "name": "section",
+          "type": "str",
+          "required": true
+        },
+        {
+          "name": "active",
+          "type": "Optional[bool]",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "as_of",
+          "type": "Optional[str]",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "include_history",
+          "type": "bool",
+          "required": false,
+          "default": "False"
+        },
+        {
+          "name": "carrier_slug",
+          "type": "Optional[str]",
+          "required": false,
+          "default": "None"
+        }
+      ],
+      "description": "[Insurance Sync] Configuración de comisiones de la agencia. section:\n        sellers (vendedores, sin documento ni contacto; filtro active),\n        rules (reglas de reparto; as_of YYYY-MM, include_history),\n        agreements (convenios; con carrier_slug, todas las versiones de esa aseguradora),\n        settings (identificadores, claves y tolerancias).\n        "
+    },
+    {
+      "name": "get_policy_commission",
+      "kind": "read",
+      "restricted": true,
+      "scopes": [
+        "commissions.view"
+      ],
+      "parameters": [
+        {
+          "name": "policy_key",
+          "type": "str",
+          "required": true
+        },
+        {
+          "name": "as_of",
+          "type": "Optional[str]",
+          "required": false,
+          "default": "None"
+        }
+      ],
+      "description": "[Insurance Sync] Comisión de un ciclo de póliza (policy_key es su unique_key de search_policies).\n\n        Devuelve sus vendedores y la comisión estimada de la agencia, el neto recibido y cada vendedor.\n        as_of: YYYY-MM.\n        "
+    },
+    {
+      "name": "list_commission_audit",
+      "kind": "read",
+      "restricted": true,
+      "scopes": [
+        "commissions.view"
+      ],
+      "parameters": [
+        {
+          "name": "entity_type",
+          "type": "Optional[str]",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "entity_id",
+          "type": "Optional[str]",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "before",
+          "type": "Optional[str]",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "limit",
+          "type": "int",
+          "required": false,
+          "default": "20"
+        }
+      ],
+      "description": "[Insurance Sync] Historial de cambios de comisiones, lo más nuevo primero. before: ISO 8601."
     }
   ]
 }

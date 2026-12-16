@@ -4,17 +4,18 @@ description: >-
   Cómo usar bien el MCP del Sincronizador de Softseguros (servidor «Softseguros Sync» /
   insurance-sync; tools search_policies, get_policy, search_payments, search_endorsements,
   search_certificates, search_files, create_policy_draft_from_pdf, confirm_policy_draft,
-  search_emails, search_mailbox, add_policy_sellers, set_policy_sellers…). Úsala siempre que la persona pregunte por
+  search_emails, search_mailbox, add_policy_sellers, set_policy_sellers, list_statements,
+  search_commissions…). Úsala siempre que la persona pregunte por
   pólizas, vigencias, vencimientos o renovaciones, cartera o pagos pendientes, anexos o endosos,
   certificados de colectivas, archivos o PDF de pólizas, correos de aseguradoras o buzones de la
-  agencia, o los vendedores de una póliza, o pida crear una póliza desde un PDF, aplicar un anexo,
+  agencia, los vendedores de una póliza, extractos o comisiones, o pida crear una póliza desde un PDF, aplicar un anexo,
   registrar una cancelación o asignar o cambiar un vendedor, aunque no nombre el MCP ni la tool. Úsala
   también cuando una tool del sincronizador falle, devuelva vacío o no aparezca en el catálogo.
 compatibility: >-
   Necesita el servidor MCP del Sincronizador conectado (https://sync-api.softseguros.com/mcp).
   No ejecuta código ni usa la red por su cuenta.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   author: Softseguros
   mcp-server: insurance-sync
 ---
@@ -61,6 +62,7 @@ el otro.
 | Leer el correo que el Sincronizador ya procesó | `list_mailboxes`, `search_emails`, `get_email`, `get_email_attachment`, `link_email`, `mark_email_reviewed` | [correo.md](references/correo.md) |
 | Buscar en el buzón tal como está ahora | `search_mailbox`, `get_thread`, `get_mailbox_attachment` | [correo.md](references/correo.md) |
 | Ver, asignar o cambiar los vendedores de una póliza | `search_sellers`, `get_policy_sellers`, `preview_policy_sellers`, `add_policy_sellers`, `set_policy_sellers` | [vendedores.md](references/vendedores.md) |
+| Extractos, comisiones, liquidaciones, convenios y reglas (solo lectura) | `list_statements`, `get_statement`, `search_commissions`, `get_commission_line`, `get_settlements`, `get_commission_setup`, `get_policy_commission`, `list_commission_audit` | [comisiones.md](references/comisiones.md) |
 | Una tarea de varios pasos (del correo a la póliza, «¿qué vence y qué debe?») | combinación | [recetas.md](references/recetas.md) |
 | Entender un error o un resultado vacío | — | [errores.md](references/errores.md) |
 
@@ -71,8 +73,9 @@ tools que el rol de la persona permite (mira «Permisos» abajo).
 
 Dilo sin rodeos y señala dónde sí se hace; no lo simules con otra tool.
 
-- No busca contactos ni empresas, comisiones en pesos, extractos ni liquidaciones. Están en la
-  app (sync.softseguros.com). El tomador de una póliza sí viene dentro de la póliza.
+- No busca contactos ni empresas. Están en la app (sync.softseguros.com). El tomador de una póliza
+  sí viene dentro de la póliza. Las comisiones, extractos y liquidaciones solo se **leen** (ver
+  [comisiones.md](references/comisiones.md)); conciliar, liquidar y editar convenios se hace en la app.
 - De los vendedores no arma ni cambia repartos (ni toca una póliza que tiene uno) y no crea ni edita
   vendedores. Eso se hace en la app.
 - No ejecuta bots, no dispara la sincronización con SoftSeguros ni cambia conexiones de aseguradoras.
@@ -127,6 +130,8 @@ El asistente actúa con el rol que la persona tiene en su agencia en ese momento
 - Buscar vendedores y ver los de una póliza: cualquier miembro. Agregarlos o cambiarlos
   (`add_policy_sellers`, `set_policy_sellers`): Administrador, Operación, Comisiones y Operación y
   comisiones; Consulta no.
+- Comisiones, extractos y liquidaciones (solo lectura): Administrador, Comisiones, Operación y
+  comisiones y Consulta; Operación no.
 - Del correo, cada persona lee los buzones a los que tiene acceso. Uno restringido no se lista y su
   contenido responde «no encontrado», igual que si no existiera; no insistas ni lo des por borrado.
 
@@ -202,6 +207,7 @@ una póliza desde un PDF que ya está en Archivos o en un correo procesado, pasa
 - [anexos-y-cancelaciones.md](references/anexos-y-cancelaciones.md): cuando el PDF no es una póliza
   nueva sino un anexo, una prórroga o una cancelación.
 - [correo.md](references/correo.md): correo procesado y buzón en vivo, adjuntos, vincular y revisar.
+- [comisiones.md](references/comisiones.md): extractos, comisiones, liquidaciones, convenios y reglas, solo lectura.
 - [vendedores.md](references/vendedores.md): buscar vendedores, ver los de una póliza, agregarlos y
   cambiar la lista de una póliza.
 - [recetas.md](references/recetas.md): tareas de varios pasos, con el orden de las llamadas.

@@ -19,6 +19,7 @@ acceso a él.
 | `softseguros-sync` | La base: qué tool usar, cómo buscar, permisos, escrituras y errores | 1.1.0 |
 | `softseguros-sync-renovaciones` | Informe de renovaciones: qué vence, qué ya se renovó, qué falta y por dónde empezar | 0.1.0, en revisión |
 | `softseguros-sync-cartera` | Reporte de cartera por edades y plan de cobro, con borradores de mensajes | 0.1.0, en revisión |
+| `softseguros-sync-comisiones` | Consulta y diagnóstico de comisiones: extractos, liquidaciones, convenios y por qué una comisión salió así (solo lectura) | 0.1.0, en revisión |
 
 Las dos de proceso producen un entregable y son de solo lectura; complementan a la base, que es la
 que explica cada tool. Se instalan juntas con los comandos de abajo.
@@ -60,7 +61,7 @@ Otras opciones: `--project` (instala en el proyecto actual: `.claude/skills`, `.
 `.opencode/skills`), `--uninstall`, `--dry-run`, `--help`. Reinstalar reemplaza la versión
 anterior; el instalador nunca toca una carpeta que no sea esta skill.
 
-Instala las tres skills. Después de instalar, reinicia el agente.
+Instala todas las skills del repositorio (una sola instalación). Después de instalar, reinicia el agente.
 
 Una versión antigua de Codex que todavía lea `~/.codex/skills`:
 
@@ -89,9 +90,9 @@ Estas dos aplicaciones no leen carpetas del equipo: la skill se sube.
 
 - **claude.ai y Claude Desktop:** Ajustes › Capacidades › Skills › Subir skill, y elige
   `dist/softseguros-sync.zip` (o abre `dist/softseguros-sync.skill`). Cada skill se sube por
-  separado: también `dist/softseguros-sync-renovaciones.zip` y `dist/softseguros-sync-cartera.zip`.
+  separado: también `dist/softseguros-sync-renovaciones.zip`, `dist/softseguros-sync-cartera.zip` y `dist/softseguros-sync-comisiones.zip`.
 - **ChatGPT:** en el apartado de Skills, Crear › Subir desde el equipo, y elige
-  `dist/softseguros-sync.zip` (y los de las otras dos skills). Requiere un plan con Skills y que el administrador del espacio de
+  `dist/softseguros-sync.zip` (y los de las otras skills). Requiere un plan con Skills y que el administrador del espacio de
   trabajo lo permita; el nombre exacto del menú cambia entre versiones.
 
 **Dónde descargar los paquetes** (cuando esta rama esté en `main`):
@@ -101,6 +102,7 @@ Estas dos aplicaciones no leen carpetas del equipo: la skill se sube.
 | Base | [softseguros-sync.zip](https://github.com/Softseguros/softseguros-sync-skills/raw/main/dist/softseguros-sync.zip) |
 | Informe de renovaciones | [softseguros-sync-renovaciones.zip](https://github.com/Softseguros/softseguros-sync-skills/raw/main/dist/softseguros-sync-renovaciones.zip) |
 | Reporte de cartera y cobro | [softseguros-sync-cartera.zip](https://github.com/Softseguros/softseguros-sync-skills/raw/main/dist/softseguros-sync-cartera.zip) |
+| Comisiones | [softseguros-sync-comisiones.zip](https://github.com/Softseguros/softseguros-sync-skills/raw/main/dist/softseguros-sync-comisiones.zip) |
 
 Estos enlaces funcionan sin cuenta solo mientras el repositorio sea público; si pasa a privado, se
 descargan con acceso al repositorio. Para actualizar una skill, vuelve a subir el `.zip` nuevo.
@@ -125,12 +127,14 @@ Con la skill instalada y el MCP conectado, pídele al agente:
   ya renovado de lo pendiente y dar la prima por moneda)
 - «Dame el reporte de cartera vencida de HDI.» (debe clasificar por días de mora y decir qué
   aseguradoras no reportan cartera)
+- «¿Por qué la comisión de la póliza 1012345678 quedó por conciliar?» (debe leer la comisión y explicar la causa y qué hacer en la app; solo lee)
 
 ## Qué trae
 
 ```
 skills/softseguros-sync-renovaciones/   informe de renovaciones (SKILL.md, references/, evals/)
 skills/softseguros-sync-cartera/        reporte de cartera y plan de cobro (SKILL.md, references/, evals/)
+skills/softseguros-sync-comisiones/     consulta y diagnóstico de comisiones (SKILL.md, references/, evals/)
 skills/softseguros-sync/
   SKILL.md                    lo que el agente lee siempre: mapa de tools y reglas comunes
   references/                 se leen según la tarea

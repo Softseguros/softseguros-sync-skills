@@ -68,9 +68,9 @@ Agregar vendedores).
   (su comisión por defecto), `all_sellers_rule` (una regla para todos), `default_rule` (la regla
   general de la agencia) o `manual` (alguien lo escribió a mano).
 
-Este MCP no da montos en pesos de la comisión: el % y la base sí, la plata no. Si la persona quiere
-saber cuánto le toca a cada uno, está en la app (la tarjeta Vendedores de la póliza), para quien
-puede ver comisiones.
+Los montos están en `get_policy_commission` (un estimado) y en `get_commission_line` (lo que cargó el
+extracto), para quien ve Comisiones; ver [comisiones.md](comisiones.md). Un rol sin esas tools lo ve en
+la app (la tarjeta Vendedores de la póliza).
 
 ## Qué responde add_policy_sellers
 

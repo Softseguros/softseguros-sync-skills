@@ -7,8 +7,8 @@
 #   .\install.ps1 -Uninstall          la quita
 #   .\install.ps1 -DryRun             muestra qué haría
 #
-# Instala tres skills: softseguros-sync (base), softseguros-sync-renovaciones y
-# softseguros-sync-cartera.
+# Instala cuatro skills: softseguros-sync (base), softseguros-sync-renovaciones,
+# softseguros-sync-cartera y softseguros-sync-comisiones.
 # Agentes: claude, codex, opencode, hermes. Para ChatGPT y claude.ai se suben
 # los .zip de dist\ (ver README.md).
 
@@ -22,7 +22,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$SkillNames = @('softseguros-sync', 'softseguros-sync-renovaciones', 'softseguros-sync-cartera')
+$SkillNames = @('softseguros-sync', 'softseguros-sync-renovaciones', 'softseguros-sync-cartera', 'softseguros-sync-comisiones')
 $Known = @('claude', 'codex', 'opencode', 'hermes')
 $UserHome = $env:USERPROFILE
 if (-not $UserHome) { $UserHome = $HOME }
