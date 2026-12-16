@@ -22,11 +22,11 @@ CATALOG = Path(__file__).with_name("tool-catalog.json")
 # Los permisos (scopes) que piden las tools del catálogo, por rol de la agencia. Es solo la parte del mapa del
 # servidor (app/auth/scopes.py, ROLE_SCOPES) que el catálogo usa: una tool sin scopes es de cualquier miembro.
 ROLE_SCOPES = {
-    "admin": {"policies.operate", "sellers.assign"},
-    "operations_commissions": {"policies.operate", "sellers.assign"},
+    "admin": {"policies.operate", "sellers.assign", "commissions.view"},
+    "operations_commissions": {"policies.operate", "sellers.assign", "commissions.view"},
     "operations": {"policies.operate", "sellers.assign"},
-    "commissions": {"sellers.assign"},
-    "reader": set(),
+    "commissions": {"sellers.assign", "commissions.view"},
+    "reader": {"commissions.view"},
 }
 
 

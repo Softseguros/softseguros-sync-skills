@@ -343,3 +343,61 @@ open_only (default true): drafts still extracting, waiting for review, waiting f
 policy (an endorsement whose policy is not stored yet) or being created.
 status: comma-separated statuses instead (extracting, ready_for_review, needs_review,
 waiting_policy, ingesting, created, failed, discarded, duplicate_linked, applied_to_policy).
+
+## `list_statements(q: Optional[str] = None, status: Optional[str] = None, carrier: Optional[str] = None, month: Optional[str] = None, include_expected: bool = False, expected_months: int = 2, page: int = 1, page_size: int = 20)`
+
+[Insurance Sync] Extractos de comisiones de la agencia (los que cargó de cada aseguradora).
+
+        status: lista separada por comas. month: YYYY-MM (mes de corte). carrier: slug de la aseguradora.
+        include_expected añade cuándo llegan los extractos esperados y cuáles faltan, desde month (o el mes
+        actual) durante expected_months (1 a 6); los demás filtros no se le aplican.
+        
+
+## `get_statement(statement_id: str, include_rows: bool = False, row_status: Optional[str] = None, page: int = 1, page_size: int = 20)`
+
+[Insurance Sync] Un extracto: identificación, comprobaciones, totales y estado de procesamiento.
+
+        statement_id sale de list_statements. include_rows añade una página de sus filas cargadas; row_status
+        las filtra (pending, to_reconcile, ready, held o discarded).
+        
+
+## `search_commissions(status: Optional[str] = None, month: Optional[str] = None, carrier: Optional[str] = None, statement_id: Optional[str] = None, seller_id: Optional[str] = None, reason: Optional[str] = None, state: Optional[str] = None, flag: Optional[str] = None, q: Optional[str] = None, page: int = 1, page_size: int = 20)`
+
+[Insurance Sync] Comisiones cargadas: totales por moneda y cuántas hay en cada pestaña de Listas.
+
+        Con status (pending, to_reconcile, ready, held, discarded o liquidated) añade una página de esa
+        pestaña. month: YYYY-MM. carrier: slug. seller_id sale de get_commission_setup(section='sellers').
+        
+
+## `get_commission_line(line_id: str)`
+
+[Insurance Sync] Una comisión: póliza encontrada, convenio, cálculo, vendedores e historial.
+
+## `get_settlements(settlement_id: Optional[str] = None, status: Optional[str] = None, year: Optional[int] = None, page: int = 1, page_size: int = 20)`
+
+[Insurance Sync] Liquidaciones a vendedores.
+
+        Sin settlement_id: la liquidación abierta y las anteriores (status: closed, paid o voided; year).
+        Con settlement_id: su detalle y, si está en borrador, qué bloquea o advierte el cierre.
+        
+
+## `get_commission_setup(section: str, active: Optional[bool] = None, as_of: Optional[str] = None, include_history: bool = False, carrier_slug: Optional[str] = None)`
+
+[Insurance Sync] Configuración de comisiones de la agencia. section:
+        sellers (vendedores, sin documento ni contacto; filtro active),
+        rules (reglas de reparto; as_of YYYY-MM, include_history),
+        agreements (convenios; con carrier_slug, todas las versiones de esa aseguradora),
+        settings (identificadores, claves y tolerancias).
+        
+
+## `get_policy_commission(policy_key: str, as_of: Optional[str] = None)`
+
+[Insurance Sync] Comisión de un ciclo de póliza (policy_key es su unique_key de search_policies).
+
+        Devuelve sus vendedores y la comisión estimada de la agencia, el neto recibido y cada vendedor.
+        as_of: YYYY-MM.
+        
+
+## `list_commission_audit(entity_type: Optional[str] = None, entity_id: Optional[str] = None, before: Optional[str] = None, limit: int = 20)`
+
+[Insurance Sync] Historial de cambios de comisiones, lo más nuevo primero. before: ISO 8601.

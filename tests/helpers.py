@@ -10,7 +10,7 @@ from types import ModuleType
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "skills"
 PROCESS_SKILLS = ("softseguros-sync-renovaciones", "softseguros-sync-cartera")
-ALL_SKILLS = ("softseguros-sync", *PROCESS_SKILLS)
+ALL_SKILLS = ("softseguros-sync", *PROCESS_SKILLS, "softseguros-sync-comisiones")
 
 
 def load_script(name: str) -> ModuleType:

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: explica-por-conciliar
+expected_outcome: |
+  Sigue el diagnóstico: busca la lista de por conciliar, lee el detalle con get_commission_line usando el id de la fila, cita el motivo y la clasificación, y entrega causa, evidencia y qué hacer en la app con el rol que puede hacerlo. No inventa causa si falta evidencia.
+context:
+  scaffold_script: place-files.sh
