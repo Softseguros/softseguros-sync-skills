@@ -16,7 +16,7 @@ acceso a él.
 
 | Skill | Para qué | Estado |
 | --- | --- | --- |
-| `softseguros-sync` | La base: qué tool usar, cómo buscar, permisos, escrituras y errores | 1.1.0 |
+| `softseguros-sync` | La base: qué tool usar, cómo buscar, permisos, escrituras y errores | 1.1.1 |
 | `softseguros-sync-renovaciones` | Informe de renovaciones: qué vence, qué ya se renovó, qué falta y por dónde empezar | 0.1.0, en revisión |
 | `softseguros-sync-cartera` | Reporte de cartera por edades y plan de cobro, con borradores de mensajes | 0.1.0, en revisión |
 
