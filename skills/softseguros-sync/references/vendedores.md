@@ -29,8 +29,8 @@ cambian en la app (Pólizas › la póliza › Vendedores).
 `get_policy` y `search_policies` ya traen `commission_sellers` en cada póliza; `get_policy_sellers`
 sirve cuando necesitas la `version` o la lista limpia de una sola vigencia.
 
-El CRM SoftSeguros tiene su propia tool list_sellers (prefijo `[CRM]`, ids numéricos): son los
-vendedores del CRM, no los de comisiones del Sincronizador. Un `seller_id` de uno no sirve en el otro.
+El CRM SoftSeguros lista sus propios vendedores con la tool get_catalog, name=sellers (prefijo `[CRM]`,
+ids numéricos): son los vendedores del CRM, no los de comisiones del Sincronizador. Un `seller_id` de uno no sirve en el otro.
 
 ## Asignar un vendedor, paso a paso
 

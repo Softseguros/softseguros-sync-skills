@@ -14,7 +14,7 @@ compatibility: >-
   Necesita el servidor MCP del Sincronizador conectado (https://sync-api.softseguros.com/mcp).
   No ejecuta código ni usa la red por su cuenta.
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   author: Softseguros
   mcp-server: insurance-sync
 ---
